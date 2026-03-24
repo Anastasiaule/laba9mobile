@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_battle"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:title="Битва" />
+
+    <item
+        android:id="@+id/nav_monsters"
+        android:icon="@android:drawable/ic_menu_gallery"
+        android:title="Монстры" />
+
+    <item
+        android:id="@+id/nav_recycler"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Список" />
+
+    <item
+        android:id="@+id/nav_data_management"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Данные" />
+
+    <item
+        android:id="@+id/nav_network"
+        android:icon="@android:drawable/ic_menu_upload"
+        android:title="Бестиарий" />
+
+</menu>

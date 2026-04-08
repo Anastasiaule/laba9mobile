@@ -2,7 +2,7 @@ package com.example.laba9
 
 import android.app.Application
 import com.example.laba9.data.database.DatabaseManager
-import com.example.laba9.network.NetworkClient
+import com.example.laba9.data.network.NetworkClient
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp

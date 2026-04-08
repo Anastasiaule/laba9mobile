@@ -36,38 +36,6 @@ object BattleDataManager {
         }
     }
 
-    fun updateParticipant(oldName: String, newName: String): Boolean {
-        val index = _participants.indexOf(oldName)
-        return if (index != -1 && !_participants.contains(newName)) {
-            _participants[index] = newName
-            true
-        } else {
-            false
-        }
-    }
-
-    fun removeParticipant(name: String): Boolean {
-        return _participants.remove(name)
-    }
-
-    fun removeParticipantAt(position: Int): Boolean {
-        return if (position in 0 until _participants.size) {
-            _participants.removeAt(position)
-            true
-        } else {
-            false
-        }
-    }
-
-    fun clearParticipants() {
-        _participants.clear()
-    }
-
-    fun addAllParticipants(names: List<String>) {
-        _participants.clear()
-        _participants.addAll(names)
-    }
-
     fun notifyDataChanged(context: Context) {
         val intent = Intent("DATA_CHANGED")
         context.sendBroadcast(intent)

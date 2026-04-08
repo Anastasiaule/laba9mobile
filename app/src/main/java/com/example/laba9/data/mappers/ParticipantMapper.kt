@@ -29,8 +29,4 @@ object ParticipantMapper {
     fun toDomainList(entities: List<ParticipantEntity>): List<Participant> {
         return entities.map { toDomain(it) }
     }
-
-    fun toEntityList(domains: List<Participant>): List<ParticipantEntity> {
-        return domains.map { toEntity(it) }
-    }
 }

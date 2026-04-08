@@ -11,8 +11,6 @@ data class Participant(
     val health: Int = 100,        // Добавить значение по умолчанию
     val maxHealth: Int = 100      // Добавить значение по умолчанию
 ) {
-    fun isAlive(): Boolean = health > 0
-    fun getHealthPercent(): Float = health.toFloat() / maxHealth.toFloat()
     fun getDisplayName(): String = when (type) {
         "Босс" -> "👑 $name"
         "Монстр" -> "👹 $name"

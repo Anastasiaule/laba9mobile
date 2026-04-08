@@ -23,9 +23,6 @@ public class ParticipantDao extends AbstractDao<Participant, Long> {
         public final static Property MonsterId = new Property(4, Long.class, "monsterId", false, "MONSTER_ID"); // НОВОЕ СВОЙСТВО
     }
 
-    public ParticipantDao(DaoConfig config) {
-        super(config);
-    }
 
     public ParticipantDao(DaoConfig config, DaoSession daoSession) {
         super(config, daoSession);
@@ -171,42 +168,5 @@ public class ParticipantDao extends AbstractDao<Participant, Long> {
                 .where(Properties.Name.eq(name))
                 .list();
         return list.isEmpty() ? null : list.get(0);
-    }
-
-    public List<Participant> getParticipantsByMonsterId(Long monsterId) {
-        return queryBuilder()
-                .where(Properties.MonsterId.eq(monsterId))
-                .list();
-    }
-
-
-    public List<Participant> getAllMonsterParticipants() {
-        return queryBuilder()
-                .where(Properties.MonsterId.isNotNull())
-                .list();
-    }
-
-    public List<Participant> getAllPlayerParticipants() {
-        return queryBuilder()
-                .where(Properties.MonsterId.isNull())
-                .list();
-    }
-
-    public Participant getParticipantWithMonster(Long participantId) {
-        Participant participant = load(participantId);
-        if (participant != null && participant.getMonsterId() != null) {
-            // Загружаем связанного монстра через DaoSession
-            MonsterDao monsterDao = daoSession.getMonsterDao();
-            Monster monster = monsterDao.load(participant.getMonsterId());
-        }
-        return participant;
-    }
-
-
-    public void deleteParticipantsByMonsterId(Long monsterId) {
-        List<Participant> participants = getParticipantsByMonsterId(monsterId);
-        for (Participant participant : participants) {
-            delete(participant);
-        }
     }
 }

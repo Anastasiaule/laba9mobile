@@ -21,9 +21,6 @@ public class MonsterDao extends AbstractDao<Monster, Long> {
         public final static Property Description = new Property(5, String.class, "description", false, "DESCRIPTION");
     }
 
-    public MonsterDao(DaoConfig config) {
-        super(config);
-    }
 
     public MonsterDao(DaoConfig config, DaoSession daoSession) {
         super(config, daoSession);

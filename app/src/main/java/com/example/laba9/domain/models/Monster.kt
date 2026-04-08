@@ -14,8 +14,4 @@ data class Monster(
     val challengeRating: Double = 0.0,
     val armorClass: Int = 10,
     val isLegendary: Boolean = false
-) {
-    fun getDisplayString(): String = "$name (CR $challengeRating) - $health HP, AC $armorClass"
-
-    fun getModifier(score: Int): Int = (score - 10) / 2
-}
+)

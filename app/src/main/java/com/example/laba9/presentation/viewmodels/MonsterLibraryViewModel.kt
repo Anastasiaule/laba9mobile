@@ -19,7 +19,6 @@ import javax.inject.Inject
 class MonsterLibraryViewModel @Inject constructor(
     private val getMonstersUseCase: GetMonstersUseCase,
     private val addMonsterUseCase: AddMonsterUseCase,
-    private val updateMonsterUseCase: UpdateMonsterUseCase,
     private val deleteMonsterUseCase: DeleteMonsterUseCase
 ) : ViewModel() {
 
@@ -53,13 +52,6 @@ class MonsterLibraryViewModel @Inject constructor(
         }
     }
 
-    fun updateMonster(monster: Monster) {
-        viewModelScope.launch {
-            updateMonsterUseCase(monster)
-            loadMonsters()
-        }
-    }
-
     fun deleteMonster(monster: Monster) {
         viewModelScope.launch {
             deleteMonsterUseCase(monster)
@@ -67,10 +59,4 @@ class MonsterLibraryViewModel @Inject constructor(
         }
     }
 
-    fun deleteMonsterByName(name: String) {
-        viewModelScope.launch {
-            deleteMonsterUseCase(name)
-            loadMonsters()
-        }
-    }
 }

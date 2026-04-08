@@ -1,4 +1,4 @@
-package com.example.laba9.network
+package com.example.laba9.data.network
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -7,6 +7,7 @@ import android.os.Build
 import okhttp3.Cache
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -70,7 +71,7 @@ object NetworkClient {
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
-            .protocols(listOf(okhttp3.Protocol.HTTP_2, okhttp3.Protocol.HTTP_1_1))
+            .protocols(listOf(Protocol.HTTP_2, Protocol.HTTP_1_1))
             .build()
 
         retrofit = Retrofit.Builder()
@@ -80,13 +81,6 @@ object NetworkClient {
             .build()
     }
 
-
-
-    fun getOkHttpClient(): OkHttpClient = okHttpClient
-
-    suspend fun clearCache() {
-        okHttpClient.cache?.evictAll()
-    }
 
     private fun isNetworkAvailable(context: Context): Boolean {
         val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

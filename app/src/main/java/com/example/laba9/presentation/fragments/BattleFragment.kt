@@ -38,6 +38,14 @@ class BattleFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
+        binding.lifecycleOwner = viewLifecycleOwner
+        binding.viewModel = viewModel
+
+        // Переменная isLoading для DataBinding (ProgressBar)
+        // Будем обновлять её при изменении состояния
+
         setupRecyclerView()
         setupListeners()
         observeUiState()
@@ -73,23 +81,38 @@ class BattleFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
                     when (state) {
-                        is BattleUiState.Loading -> showLoading()
-                        is BattleUiState.Success -> showParticipants(state.participants)
-                        is BattleUiState.Error -> showError(state.message)
+                        is BattleUiState.Loading -> {
+                            // DataBinding: обновляем переменную isLoading
+                            binding.isLoading = true
+                            showContent(false)
+                        }
+                        is BattleUiState.Success -> {
+                            // DataBinding: обновляем переменную isLoading
+                            binding.isLoading = false
+                            showParticipants(state.participants)
+                        }
+                        is BattleUiState.Error -> {
+                            // DataBinding: обновляем переменную isLoading
+                            binding.isLoading = false
+                            showError(state.message)
+                        }
                     }
                 }
             }
         }
     }
 
-    private fun showLoading() {
-        binding.progressBar.visibility = View.VISIBLE
-        binding.recyclerView.visibility = View.GONE
-        binding.emptyText.visibility = View.GONE
+    private fun showContent(show: Boolean) {
+        if (show) {
+            binding.recyclerView.visibility = View.VISIBLE
+            binding.emptyText.visibility = View.GONE
+        } else {
+            binding.recyclerView.visibility = View.GONE
+            binding.emptyText.visibility = View.GONE
+        }
     }
 
     private fun showParticipants(participants: List<com.example.laba9.domain.models.Participant>) {
-        binding.progressBar.visibility = View.GONE
         if (participants.isEmpty()) {
             binding.recyclerView.visibility = View.GONE
             binding.emptyText.visibility = View.VISIBLE
@@ -101,7 +124,6 @@ class BattleFragment : Fragment() {
     }
 
     private fun showError(message: String) {
-        binding.progressBar.visibility = View.GONE
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
         viewModel.clearError()
     }

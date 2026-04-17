@@ -13,13 +13,13 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
-
-@Module
-@InstallIn(SingletonComponent::class)
+//Dependency Injection
+@Module //инструкция по созданию для hilt
+@InstallIn(SingletonComponent::class) //Инструкции из модуля будут всё время
 object UseCaseModule {
 
     // Participant UseCases
-    @Provides
+    @Provides //Этот метод умеет создавать объект
     @Singleton
     fun provideGetParticipantsUseCase(
         repository: IParticipantRepository

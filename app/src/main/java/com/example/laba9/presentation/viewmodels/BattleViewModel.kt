@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
-class BattleViewModel @Inject constructor(
+@HiltViewModel //Hilt может создавать эту ViewModel
+class BattleViewModel @Inject constructor(//указание того что нужно для создания
     private val getParticipantsUseCase: GetParticipantListUseCase,
     private val addParticipantUseCase: AddParticipantUseCase,
     private val deleteParticipantUseCase: DeleteParticipantUseCase
